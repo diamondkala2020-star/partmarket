@@ -1,0 +1,34 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت کد پروژه
+        uses: actions/checkout@v4
+
+      - name: نصب فلاتر
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+
+      - name: تولید پوشه‌های پلتفرم اندروید (در صورت نبود)
+        run: flutter create --platforms=android .
+
+      - name: نصب پکیج‌ها
+        run: flutter pub get
+
+      - name: ساخت APK (نسخه release)
+        run: flutter build apk --release
+
+      - name: آپلود فایل APK به عنوان خروجی
+        uses: actions/upload-artifact@v4
+        with:
+          name: partmarket-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
