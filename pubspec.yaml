@@ -1,0 +1,28 @@
+name: partmarket
+description: "بازار آنلاین درخواست و پیشنهاد قیمت قطعات یدکی خودرو - نسخه MVP بدون سرور"
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  # مدیریت وضعیت برنامه (State Management) - ساده و مناسب برای پروژه‌های متوسط
+  provider: ^6.1.2
+  # برای انتخاب عکس قطعه از گالری یا دوربین
+  image_picker: ^1.1.2
+  # برای ساخت شناسه‌ی یکتا برای هر سفارش/پیشنهاد (جایگزین ID دیتابیس واقعی)
+  uuid: ^4.4.0
+  # برای فرمت کردن قیمت به صورت خوانا (مثلا 150,000 تومان)
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
