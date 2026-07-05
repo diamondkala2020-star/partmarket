@@ -12,10 +12,9 @@ jobs:
       - name: دریافت کد پروژه
         uses: actions/checkout@v4
 
-      - name: نصب فلاتر
+      - name: نصب فلاتر (جدیدترین نسخه‌ی پایدار)
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
           channel: 'stable'
 
       - name: تولید پوشه‌های پلتفرم اندروید (در صورت نبود)
